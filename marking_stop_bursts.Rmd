@@ -1,0 +1,128 @@
+---
+title: "Marking stop bursts in Praat: instructions for coders"
+date: "4 December 2026"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+params:
+  repo: "https://github.com/saplabyork/ALVEOLAR"
+  branch: "main"
+  folder: "calibration"
+---
+
+```{css, echo = FALSE}
+th { text-align: left !important; }
+td, th { padding-right: 1.2em !important; vertical-align: top; }
+```
+
+```{r setup, include = FALSE}
+# Change these three lines (or the params above) to point at the lab repository.
+repo   <- sub("/$", "", params$repo)
+branch <- params$branch
+folder <- params$folder
+speakers <- c("Anil", "Greeshma", "Jijo", "Joji", "Simla", "Sonia", "Sonu", "Vidhya")
+zip_url  <- sprintf("%s/archive/refs/heads/%s.zip", repo, branch)
+tree_url <- function(path) sprintf("%s/tree/%s/%s", repo, branch, path)
+```
+
+You'll mark where each stop's **burst starts** and where **voicing starts** in the next vowel, for 27 Malayalam stops from one speaker. Eight coders, one speaker each, cover all 216. A Praat script brings up each stop in turn; you add two boundaries and a label, then click to go on. Allow about 1 minute per token once you're used to it, so 30–45 minutes in total. You can stop and resume whenever you like.
+
+**Why.** The project measures the burst spectra of Malayalam dental (ത്ത), alveolar (റ്റ) and retroflex (ട്ട) stops: about 2,100 tokens from 8 speakers. Marking all of them by hand would take too long, so a program called AutoVOT will find the bursts. Your hand-marked tokens are used twice: two thirds teach AutoVOT what a Malayalam burst looks like, and the other third checks how accurate it is. Accuracy matters more than speed. You don't need to know Malayalam.
+
+## Your speaker
+
+Each coder works on one speaker's folder. Your folder has 27 tokens.
+
+```{r speakers, echo = FALSE, results = "asis"}
+rows <- sprintf("| %s | [%s/%s](%s) | 27 | |", speakers, folder, speakers,
+                tree_url(paste(folder, speakers, sep = "/")))
+cat("| Speaker | Folder on GitHub | Tokens | Coder |",
+    "|---|---|---|---|", rows, sep = "\n")
+```
+
+## Setup (once)
+
+1. **Get your speaker's folder.** GitHub can't download a single folder, so [download the whole repository as a ZIP](`r zip_url`) (or click the green **Code** button on the [repository page](`r repo`) and choose **Download ZIP**). Unzip it and find your speaker's folder inside ``r folder`` (for example `Anil`). It holds `calibration_tokens.csv` (your 27 tokens), `mark_bursts.praat` (the script), and a `.wav` and `.TextGrid` for each recording. Move your folder somewhere simple such as Documents, and don't rename or move anything inside it.
+2. **Install Praat** (any recent 6.x version) from [praat.org](https://www.fon.hum.uva.nl/praat/).
+3. **Open the script.** Start Praat, then in the Objects window choose **Praat → Open Praat script…** and pick `mark_bursts.praat` in your folder. A script window opens.
+4. **Copy your folder's path.**
+    - **Mac:** in Finder, hold **Option** and right-click (or Control-click) the folder, then choose **Copy "Anil" as Pathname**.
+    - **Windows:** in File Explorer, open your folder and click once in the address bar at the top. The full path appears highlighted (for example `C:\Users\you\Documents\Anil`); press **Ctrl+C**. Or right-click the folder and choose **Copy as path** (on Windows 10, hold **Shift** while you right-click). The quote marks it adds are fine.
+5. **Run it.** In the script window choose **Run → Run** (**Cmd+R** on a Mac, **Ctrl+R** on Windows). In the form, select the text in **Folder**, paste your path (**Cmd+V** / **Ctrl+V**), leave **Start at token** at `1` and click **OK**. If the path is wrong, the script says it can't find `calibration_tokens.csv`; copy the path again and rerun.
+
+The script sets the spectrogram to show 0–8000 Hz with a wideband (5 ms) window, which makes bursts easy to see. Each TextGrid has five tiers:
+
+| Tier | What it is | What you do |
+|---|---|---|
+| words | the words, from the aligner | nothing |
+| phones | the sounds, from the aligner | nothing |
+| window | the stretch where the burst should be | nothing |
+| place | the stop you're marking (dental, alveolar or retroflex) | nothing |
+| vot | empty | **add your two boundaries and label here** |
+
+## Marking one token
+
+For each token, two windows appear: the **TextGrid window**, zoomed to the stop, and a small **pause window** saying which token you're on ("Token 12 of 27"), the word, the place and the speaker.
+
+1. **Find the stop.** It's the interval on the **place** tier labelled `dental`, `alveolar` or `retroflex`. In the waveform it's a stretch of near-silence (the closure) between two vowels. The burst is at its **right-hand end**, and the **window** tier marks where to look.
+2. **Add the burst boundary.** Click on the **vot** tier at the burst onset (see the next section for exactly where), then press **Enter**, or click the small circle at the top of the vot tier. A boundary appears on the vot tier only.
+3. **Add the voicing boundary.** Click on the vot tier where voicing of the next vowel starts, and press **Enter** again.
+4. **Label it.** Click inside the interval between your two boundaries and type `vot` (lower case). The label shows in the interval. If there's no usable burst, type `x` instead (see "Tricky cases").
+5. **Check, then go on.** Zoom in to check both boundaries, then click **Save and next** in the pause window.
+
+Useful controls in the TextGrid window:
+
+- **Zoom**: the buttons at the bottom left (*in*, *out*, *sel*, *all*). Zoom in until the stop fills most of the window.
+- **Listen**: press **Tab** to play what's on screen, or click a bar under the waveform.
+- **Move a boundary**: drag it along the vot tier.
+- **Delete a boundary**: click on it so it turns red, then press **Option+Backspace** (Mac) or **Alt+Backspace** (Windows).
+- **Pause window buttons**: **Save and next** moves on; **Back** saves and returns to the previous token; **Save and stop** saves and ends the session.
+
+**Don't close the TextGrid window yourself.** Always use the buttons in the pause window, or the script stops with an error. Your work up to the previous token is still saved; just restart at the token you were on.
+
+## Where the boundaries go
+
+**Burst onset (first boundary).** The first sudden spike in the waveform after the silent closure. In the spectrogram it's a thin vertical line of dark energy running across many frequencies. Put the boundary right at the start of that spike, on the nearest zero crossing just before it. If faint low-frequency voicing (a "voice bar") runs into the closure, ignore it: you're looking for the transient.
+
+**Voicing onset (second boundary).** The start of the first regular vocal-fold pulse of the following vowel. In the waveform the repeating cycles begin; in the spectrogram the regular vertical striations and the vowel's formant bands start. Put the boundary at the start of the first full cycle, on a zero crossing.
+
+These stops are unaspirated, so the gap between the two boundaries is usually short, often just a few cycles' worth. A long gap of noise is normal only if the release is noisy (see below).
+
+### Tricky cases
+
+| What you see | What to do |
+|---|---|
+| Two or more spikes in a row | Mark the **first** one as the burst onset. |
+| A noisy, hissy release instead of a single spike | Burst onset at the start of the noise; voicing onset still at the first regular pulse. |
+| Voicing never stops: pulses run through the closure and release | If a burst is still visible, mark it, then put the second boundary at the start of the first pulse after it. |
+| A very weak burst | Common for dentals. Zoom right in before deciding there isn't one. |
+| No burst at all, even zoomed in | Add the two boundaries around where the release should be and label the interval `x`. |
+| The place interval isn't on a stop, or the speaker clearly said something else | Label `x`. |
+| The burst is just outside the window interval | Mark it where it is, as long as it belongs to this stop. |
+
+When unsure, choose `x` rather than guess. A few `x` tokens do no harm; a wrong `vot` teaches AutoVOT the wrong thing.
+
+## Stopping, resuming and handing back
+
+- **To stop**, click **Save and stop**. The Info window tells you which token to start at next time.
+- **To resume**, run the script again and type that number into **Start at token**.
+- **Every token is saved as you go**, straight into the TextGrid files in your folder. There's nothing extra to save.
+- **When you're done** ("All 27 tokens done"), zip your speaker folder (right-click it: **Compress** on a Mac, **Send to → Compressed (zipped) folder** on Windows) and send the zip to Chandan.
+
+Work only on your own speaker's folder. Tokens are grouped by recording, so a few recordings come up twice in a row, once for each of their tokens.
+
+## Quick reference
+
+| Step | Mac | Windows |
+|---|---|---|
+| Start | Praat → Open Praat script… → `mark_bursts.praat` → Run (Cmd+R) | same, Run (Ctrl+R) |
+| Paste the folder path | Cmd+V | Ctrl+V |
+| Add a boundary | click on the vot tier at that time, press Enter | same |
+| Label | click in the interval, type `vot` (or `x`) | same |
+| Move a boundary | drag it | same |
+| Delete a boundary | click it, then Option+Backspace | click it, then Alt+Backspace |
+| Listen | Tab | Tab |
+| Next token | Save and next | same |
+| Stop | Save and stop (note the token number) | same |
