@@ -434,6 +434,7 @@ timeline.push({
       <p>On each trial you will hear three short words from a <u>made-up language</u>, one after the other.</p>
       <p>Your job is to decide whether you think the <b>middle</b> word sounds more like the
       <b>first</b> word or the <b>last</b> word.</p>
+      <p>The middle sound is <b>not necessarily the same</b> as either the first or last sound</p>
       <p>The speaker said each word several times, so <u>no two recordings will sound exactly
       identical</u>. Decide which <i>word</i> the middle one sounds more like.</p>
       <p>The three squares on the screen stand for the three words, and each square
