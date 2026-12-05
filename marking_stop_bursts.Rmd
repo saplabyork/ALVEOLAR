@@ -10,11 +10,16 @@ params:
   repo: "https://github.com/saplabyork/ALVEOLAR"
   branch: "main"
   folder: "calibration"
+  video: "VOT_boundary_demo.mov"
 ---
 
 ```{css, echo = FALSE}
 th { text-align: left !important; }
 td, th { padding-right: 1.2em !important; vertical-align: top; }
+.rule { background: #fff8e1; border-left: 6px solid #f0a500; padding: 1em 1.3em; margin: 1.2em 0 1.5em; border-radius: 4px; }
+.rule p { font-size: 1.12em; margin: 0.4em 0; }
+.rule .rule-title { font-size: 1.25em; font-weight: bold; margin-bottom: 0.5em; }
+video { width: 100%; max-width: 900px; border: 1px solid #ddd; margin-top: 0.6em; }
 ```
 
 ```{r setup, include = FALSE}
@@ -22,6 +27,7 @@ td, th { padding-right: 1.2em !important; vertical-align: top; }
 repo   <- sub("/$", "", params$repo)
 branch <- params$branch
 folder <- params$folder
+video  <- params$video   # the demo video, next to index.html in the repository
 speakers <- c("Anil", "Greeshma", "Jijo", "Joji", "Simla", "Sonia", "Sonu", "Vidhya")
 zip_url  <- sprintf("%s/archive/refs/heads/%s.zip", repo, branch)
 tree_url <- function(path) sprintf("%s/tree/%s/%s", repo, branch, path)
@@ -30,6 +36,23 @@ tree_url <- function(path) sprintf("%s/tree/%s/%s", repo, branch, path)
 You'll mark where each stop's **burst starts** and where **voicing starts** in the next vowel, for 27 Malayalam stops from one speaker. Eight coders, one speaker each, cover all 216. A Praat script brings up each stop in turn; you add two boundaries and a label, then click to go on. Allow about 1 minute per token once you're used to it, so 30–45 minutes in total. You can stop and resume whenever you like.
 
 **Why.** The project measures the burst spectra of Malayalam dental (ത്ത), alveolar (റ്റ) and retroflex (ട്ട) stops: about 2,100 tokens from 8 speakers. Marking all of them by hand would take too long, so a program called AutoVOT will find the bursts. Your hand-marked tokens are used twice: two thirds teach AutoVOT what a Malayalam burst looks like, and the other third checks how accurate it is. Accuracy matters more than speed. You don't need to know Malayalam.
+
+## The two boundaries {#the-rule}
+
+<div class="rule">
+<p class="rule-title">The rule for every token</p>
+<p><strong>1. First boundary: the onset of the burst noise.</strong> Put it where the noise of the release begins, right after the silent closure.</p>
+<p><strong>2. Second boundary: the zero crossing that starts the first periodic cycle of the vowel.</strong> Find the first regular vocal-fold cycle of the following vowel and put the boundary on the zero crossing where that cycle begins.</p>
+<p>Mark these true boundaries however short the interval is. There is no minimum duration.</p>
+</div>
+
+**Watch the demonstration** before you start:
+
+```{r video, echo = FALSE, results = "asis"}
+# type="video/mp4" lets Chrome and Firefox try an H.264 .mov as well as Safari
+cat(sprintf('<video controls preload="metadata"><source data-external="1" src="%s" type="video/mp4"><source data-external="1" src="%s">Your browser can\'t play this video here.</video>\n\n', video, video))
+cat(sprintf("If the video doesn't play, [open it directly](%s).\n", video))
+```
 
 ## Your speaker
 
@@ -83,19 +106,19 @@ Useful controls in the TextGrid window:
 
 ## Where the boundaries go
 
-**Burst onset (first boundary).** The first sudden spike in the waveform after the silent closure. In the spectrogram it's a thin vertical line of dark energy running across many frequencies. Put the boundary right at the start of that spike, on the nearest zero crossing just before it. If faint low-frequency voicing (a "voice bar") runs into the closure, ignore it: you're looking for the transient.
+**Burst onset (first boundary).** The onset of the burst noise: where the noise of the release begins after the silent closure. In the waveform it's the first sudden spike or patch of irregular energy; in the spectrogram it's a thin vertical line of dark energy running across many frequencies. If faint low-frequency voicing (a "voice bar") runs into the closure, ignore it: you're looking for the start of the noise.
 
-**Voicing onset (second boundary).** The start of the first regular vocal-fold pulse of the following vowel. In the waveform the repeating cycles begin; in the spectrogram the regular vertical striations and the vowel's formant bands start. Put the boundary at the start of the first full cycle, on a zero crossing.
+**Voicing onset (second boundary).** The zero crossing that starts the first periodic cycle of the following vowel. In the waveform the regular repeating cycles begin; in the spectrogram the regular vertical striations and the vowel's formant bands start. Put the boundary exactly on the zero crossing where that first full cycle begins.
 
-These stops are unaspirated, so the gap between the two boundaries is usually short, often just a few cycles' worth. A long gap of noise is normal only if the release is noisy (see below).
+These stops are unaspirated, so the gap between the two boundaries is usually short, often well under 10 ms. That's expected: mark the true boundaries anyway, and never stretch the interval. Because a millisecond matters at these durations, zoom in until about 30–50 ms fills the screen before placing either boundary. A long gap of noise is normal only if the release is noisy (see below).
 
 ### Tricky cases
 
 | What you see | What to do |
 |---|---|
 | Two or more spikes in a row | Mark the **first** one as the burst onset. |
-| A noisy, hissy release instead of a single spike | Burst onset at the start of the noise; voicing onset still at the first regular pulse. |
-| Voicing never stops: pulses run through the closure and release | If a burst is still visible, mark it, then put the second boundary at the start of the first pulse after it. |
+| A noisy, hissy release instead of a single spike | Burst onset at the start of the noise; second boundary still at the zero crossing that starts the first periodic cycle of the vowel. |
+| Voicing never stops: pulses run through the closure and release | If a burst is still visible, mark its onset, then put the second boundary at the zero crossing that starts the first periodic cycle after it. |
 | A very weak burst | Common for dentals. Zoom right in before deciding there isn't one. |
 | No burst at all, even zoomed in | Add the two boundaries around where the release should be and label the interval `x`. |
 | The place interval isn't on a stop, or the speaker clearly said something else | Label `x`. |

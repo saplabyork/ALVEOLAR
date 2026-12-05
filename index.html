@@ -1542,6 +1542,10 @@ for coders</h1>
 <style type="text/css">
 th { text-align: left !important; }
 td, th { padding-right: 1.2em !important; vertical-align: top; }
+.rule { background: #fff8e1; border-left: 6px solid #f0a500; padding: 1em 1.3em; margin: 1.2em 0 1.5em; border-radius: 4px; }
+.rule p { font-size: 1.12em; margin: 0.4em 0; }
+.rule .rule-title { font-size: 1.25em; font-weight: bold; margin-bottom: 0.5em; }
+video { width: 100%; max-width: 900px; border: 1px solid #ddd; margin-top: 0.6em; }
 </style>
 <p>You’ll mark where each stop’s <strong>burst starts</strong> and where
 <strong>voicing starts</strong> in the next vowel, for 27 Malayalam
@@ -1557,6 +1561,35 @@ long, so a program called AutoVOT will find the bursts. Your hand-marked
 tokens are used twice: two thirds teach AutoVOT what a Malayalam burst
 looks like, and the other third checks how accurate it is. Accuracy
 matters more than speed. You don’t need to know Malayalam.</p>
+<div id="the-rule" class="section level2">
+<h2>The two boundaries</h2>
+<div class="rule">
+<p class="rule-title">
+The rule for every token
+</p>
+<p>
+<strong>1. First boundary: the onset of the burst noise.</strong> Put it
+where the noise of the release begins, right after the silent closure.
+</p>
+<p>
+<strong>2. Second boundary: the zero crossing that starts the first
+periodic cycle of the vowel.</strong> Find the first regular vocal-fold
+cycle of the following vowel and put the boundary on the zero crossing
+where that cycle begins.
+</p>
+<p>
+Mark these true boundaries however short the interval is. There is no
+minimum duration.
+</p>
+</div>
+<p><strong>Watch the demonstration</strong> before you start:</p>
+<video controls preload="metadata">
+<source data-external="1" src="VOT_boundary_demo.mov" type="video/mp4">
+<source data-external="1" src="VOT_boundary_demo.mov">
+<p>Your browser can’t play this video here.</video></p>
+<p>If the video doesn’t play, <a href="VOT_boundary_demo.mov">open it
+directly</a>.</p>
+</div>
 <div id="your-speaker" class="section level2">
 <h2>Your speaker</h2>
 <p>Each coder works on one speaker’s folder. Your folder has 27
@@ -1750,20 +1783,25 @@ you were on.</p>
 </div>
 <div id="where-the-boundaries-go" class="section level2">
 <h2>Where the boundaries go</h2>
-<p><strong>Burst onset (first boundary).</strong> The first sudden spike
-in the waveform after the silent closure. In the spectrogram it’s a thin
-vertical line of dark energy running across many frequencies. Put the
-boundary right at the start of that spike, on the nearest zero crossing
-just before it. If faint low-frequency voicing (a “voice bar”) runs into
-the closure, ignore it: you’re looking for the transient.</p>
-<p><strong>Voicing onset (second boundary).</strong> The start of the
-first regular vocal-fold pulse of the following vowel. In the waveform
-the repeating cycles begin; in the spectrogram the regular vertical
-striations and the vowel’s formant bands start. Put the boundary at the
-start of the first full cycle, on a zero crossing.</p>
+<p><strong>Burst onset (first boundary).</strong> The onset of the burst
+noise: where the noise of the release begins after the silent closure.
+In the waveform it’s the first sudden spike or patch of irregular
+energy; in the spectrogram it’s a thin vertical line of dark energy
+running across many frequencies. If faint low-frequency voicing (a
+“voice bar”) runs into the closure, ignore it: you’re looking for the
+start of the noise.</p>
+<p><strong>Voicing onset (second boundary).</strong> The zero crossing
+that starts the first periodic cycle of the following vowel. In the
+waveform the regular repeating cycles begin; in the spectrogram the
+regular vertical striations and the vowel’s formant bands start. Put the
+boundary exactly on the zero crossing where that first full cycle
+begins.</p>
 <p>These stops are unaspirated, so the gap between the two boundaries is
-usually short, often just a few cycles’ worth. A long gap of noise is
-normal only if the release is noisy (see below).</p>
+usually short, often well under 10 ms. That’s expected: mark the true
+boundaries anyway, and never stretch the interval. Because a millisecond
+matters at these durations, zoom in until about 30–50 ms fills the
+screen before placing either boundary. A long gap of noise is normal
+only if the release is noisy (see below).</p>
 <div id="tricky-cases" class="section level3">
 <h3>Tricky cases</h3>
 <table>
@@ -1784,13 +1822,14 @@ normal only if the release is noisy (see below).</p>
 </tr>
 <tr class="even">
 <td>A noisy, hissy release instead of a single spike</td>
-<td>Burst onset at the start of the noise; voicing onset still at the
-first regular pulse.</td>
+<td>Burst onset at the start of the noise; second boundary still at the
+zero crossing that starts the first periodic cycle of the vowel.</td>
 </tr>
 <tr class="odd">
 <td>Voicing never stops: pulses run through the closure and release</td>
-<td>If a burst is still visible, mark it, then put the second boundary
-at the start of the first pulse after it.</td>
+<td>If a burst is still visible, mark its onset, then put the second
+boundary at the zero crossing that starts the first periodic cycle after
+it.</td>
 </tr>
 <tr class="even">
 <td>A very weak burst</td>
