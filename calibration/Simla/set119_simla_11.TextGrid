@@ -1,0 +1,350 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 6.42925
+tiers? <exists>
+size = 5
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "words"
+        xmin = 0
+        xmax = 6.42925
+        intervals: size = 11
+        intervals [1]:
+            xmin = 0.0
+            xmax = 0.57
+            text = ""
+        intervals [2]:
+            xmin = 0.57
+            xmax = 1.35
+            text = "ലോകത്തിലെ"
+        intervals [3]:
+            xmin = 1.35
+            xmax = 1.52
+            text = ""
+        intervals [4]:
+            xmin = 1.52
+            xmax = 1.91
+            text = "എല്ലാ"
+        intervals [5]:
+            xmin = 1.91
+            xmax = 2.98
+            text = "സംഗീതങ്ങളിലും"
+        intervals [6]:
+            xmin = 2.98
+            xmax = 3.1
+            text = ""
+        intervals [7]:
+            xmin = 3.1
+            xmax = 3.82
+            text = "ഏതെങ്കിലും"
+        intervals [8]:
+            xmin = 3.82
+            xmax = 4.65
+            text = "രൂപത്തിലുള്ള"
+        intervals [9]:
+            xmin = 4.65
+            xmax = 4.81
+            text = ""
+        intervals [10]:
+            xmin = 4.81
+            xmax = 5.67
+            text = "വായ്പ്പാട്ട്"
+        intervals [11]:
+            xmin = 5.67
+            xmax = 5.78
+            text = ""
+    item [2]:
+        class = "IntervalTier"
+        name = "phones"
+        xmin = 0
+        xmax = 6.42925
+        intervals: size = 60
+        intervals [1]:
+            xmin = 0.0
+            xmax = 0.57
+            text = ""
+        intervals [2]:
+            xmin = 0.57
+            xmax = 0.64
+            text = "l"
+        intervals [3]:
+            xmin = 0.64
+            xmax = 0.8
+            text = "oː"
+        intervals [4]:
+            xmin = 0.8
+            xmax = 0.88
+            text = "k"
+        intervals [5]:
+            xmin = 0.88
+            xmax = 0.94
+            text = "a"
+        intervals [6]:
+            xmin = 0.94
+            xmax = 1.04
+            text = "t̪ː"
+        intervals [7]:
+            xmin = 1.04
+            xmax = 1.11
+            text = "i"
+        intervals [8]:
+            xmin = 1.11
+            xmax = 1.16
+            text = "l"
+        intervals [9]:
+            xmin = 1.16
+            xmax = 1.35
+            text = "e"
+        intervals [10]:
+            xmin = 1.35
+            xmax = 1.52
+            text = ""
+        intervals [11]:
+            xmin = 1.52
+            xmax = 1.61
+            text = "e"
+        intervals [12]:
+            xmin = 1.61
+            xmax = 1.76
+            text = "lː"
+        intervals [13]:
+            xmin = 1.76
+            xmax = 1.91
+            text = "aː"
+        intervals [14]:
+            xmin = 1.91
+            xmax = 2.0
+            text = "s"
+        intervals [15]:
+            xmin = 2.0
+            xmax = 2.11
+            text = "a"
+        intervals [16]:
+            xmin = 2.11
+            xmax = 2.19
+            text = "ŋ"
+        intervals [17]:
+            xmin = 2.19
+            xmax = 2.24
+            text = "g"
+        intervals [18]:
+            xmin = 2.24
+            xmax = 2.36
+            text = "iː"
+        intervals [19]:
+            xmin = 2.36
+            xmax = 2.42
+            text = "t̪"
+        intervals [20]:
+            xmin = 2.42
+            xmax = 2.5
+            text = "a"
+        intervals [21]:
+            xmin = 2.5
+            xmax = 2.58
+            text = "ŋː"
+        intervals [22]:
+            xmin = 2.58
+            xmax = 2.65
+            text = "a"
+        intervals [23]:
+            xmin = 2.65
+            xmax = 2.7
+            text = "ɭ"
+        intervals [24]:
+            xmin = 2.7
+            xmax = 2.76
+            text = "i"
+        intervals [25]:
+            xmin = 2.76
+            xmax = 2.82
+            text = "l"
+        intervals [26]:
+            xmin = 2.82
+            xmax = 2.88
+            text = "u"
+        intervals [27]:
+            xmin = 2.88
+            xmax = 2.98
+            text = "m"
+        intervals [28]:
+            xmin = 2.98
+            xmax = 3.1
+            text = ""
+        intervals [29]:
+            xmin = 3.1
+            xmax = 3.35
+            text = "eː"
+        intervals [30]:
+            xmin = 3.35
+            xmax = 3.42
+            text = "t̪"
+        intervals [31]:
+            xmin = 3.42
+            xmax = 3.49
+            text = "e"
+        intervals [32]:
+            xmin = 3.49
+            xmax = 3.55
+            text = "ŋ"
+        intervals [33]:
+            xmin = 3.55
+            xmax = 3.6
+            text = "g"
+        intervals [34]:
+            xmin = 3.6
+            xmax = 3.65
+            text = "i"
+        intervals [35]:
+            xmin = 3.65
+            xmax = 3.69
+            text = "l"
+        intervals [36]:
+            xmin = 3.69
+            xmax = 3.74
+            text = "u"
+        intervals [37]:
+            xmin = 3.74
+            xmax = 3.82
+            text = "m"
+        intervals [38]:
+            xmin = 3.82
+            xmax = 3.88
+            text = "ɾ"
+        intervals [39]:
+            xmin = 3.88
+            xmax = 3.97
+            text = "uː"
+        intervals [40]:
+            xmin = 3.97
+            xmax = 4.04
+            text = "p"
+        intervals [41]:
+            xmin = 4.04
+            xmax = 4.11
+            text = "a"
+        intervals [42]:
+            xmin = 4.11
+            xmax = 4.19
+            text = "t̪ː"
+        intervals [43]:
+            xmin = 4.19
+            xmax = 4.24
+            text = "i"
+        intervals [44]:
+            xmin = 4.24
+            xmax = 4.29
+            text = "l"
+        intervals [45]:
+            xmin = 4.29
+            xmax = 4.38
+            text = "u"
+        intervals [46]:
+            xmin = 4.38
+            xmax = 4.48
+            text = "ɭː"
+        intervals [47]:
+            xmin = 4.48
+            xmax = 4.65
+            text = "a"
+        intervals [48]:
+            xmin = 4.65
+            xmax = 4.81
+            text = ""
+        intervals [49]:
+            xmin = 4.81
+            xmax = 4.9
+            text = "ʋ"
+        intervals [50]:
+            xmin = 4.9
+            xmax = 5.04
+            text = "aː"
+        intervals [51]:
+            xmin = 5.04
+            xmax = 5.11
+            text = "j"
+        intervals [52]:
+            xmin = 5.11
+            xmax = 5.26
+            text = "pː"
+        intervals [53]:
+            xmin = 5.26
+            xmax = 5.41
+            text = "aː"
+        intervals [54]:
+            xmin = 5.41
+            xmax = 5.53
+            text = "ʈː"
+        intervals [55]:
+            xmin = 5.53
+            xmax = 5.67
+            text = "ɨ"
+        intervals [56]:
+            xmin = 5.67
+            xmax = 5.78
+            text = ""
+        intervals [57]:
+            xmin = 5.78
+            xmax = 5.89
+            text = "u"
+        intervals [58]:
+            xmin = 5.89
+            xmax = 5.99
+            text = "ɳ"
+        intervals [59]:
+            xmin = 5.99
+            xmax = 6.05
+            text = "ɖ"
+        intervals [60]:
+            xmin = 6.05
+            xmax = 6.18
+            text = "ɨ"
+    item [3]:
+        class = "IntervalTier"
+        name = "window"
+        xmin = 0
+        xmax = 6.42925
+        intervals: size = 3
+        intervals [1]:
+            xmin = 0.0
+            xmax = 0.98
+            text = ""
+        intervals [2]:
+            xmin = 0.98
+            xmax = 1.1
+            text = "stop"
+        intervals [3]:
+            xmin = 1.1
+            xmax = 6.42925
+            text = ""
+    item [4]:
+        class = "IntervalTier"
+        name = "place"
+        xmin = 0
+        xmax = 6.42925
+        intervals: size = 3
+        intervals [1]:
+            xmin = 0.0
+            xmax = 0.94
+            text = ""
+        intervals [2]:
+            xmin = 0.94
+            xmax = 1.04
+            text = "dental"
+        intervals [3]:
+            xmin = 1.04
+            xmax = 6.42925
+            text = ""
+    item [5]:
+        class = "IntervalTier"
+        name = "vot"
+        xmin = 0
+        xmax = 6.42925
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0.0
+            xmax = 6.42925
+            text = ""
