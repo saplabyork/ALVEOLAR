@@ -36,10 +36,9 @@ You'll mark where each stop's **burst starts** and where **voicing starts** in t
 Each coder works on one speaker's folder. Your folder has 27 tokens.
 
 ```{r speakers, echo = FALSE, results = "asis"}
-rows <- sprintf("| %s | [%s/%s](%s) | 27 | |", speakers, folder, speakers,
-                tree_url(paste(folder, speakers, sep = "/")))
-cat("| Speaker | Folder on GitHub | Tokens | Coder |",
-    "|---|---|---|---|", rows, sep = "\n")
+coders <- c("Chandan", "Katherine", "Sophia", "Samaana", "Sabrina", "Tiegann", "Phong", "Minh")
+rows <- sprintf("| %s | %s | 27 |", speakers, coders)
+cat("| Speaker | Coder | Tokens |", "|---|---|---|", rows, sep = "\n")
 ```
 
 ## Setup (once)
