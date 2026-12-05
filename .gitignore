@@ -1,0 +1,5 @@
+# Large original screen recordings: too big for GitHub (100 MB limit)
+*.mov
+# Frame used to check the compressed video
+.frame_check.png
+.DS_Store

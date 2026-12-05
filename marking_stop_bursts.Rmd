@@ -10,7 +10,7 @@ params:
   repo: "https://github.com/saplabyork/ALVEOLAR"
   branch: "main"
   folder: "calibration"
-  video: "VOT_boundary_demo.mov"
+  video: "VOT_boundary_demo.mp4"
 ---
 
 ```{css, echo = FALSE}
